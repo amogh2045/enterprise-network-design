@@ -1,0 +1,145 @@
+# ENTERPRISE NETWORK - CONFIGURATION NOTES
+
+Project: Multi-Site Enterprise Network
+Tool: Cisco Packet Tracer
+
+==================================================
+1. VLAN 900 - UNUSED PORTS
+==================================================
+
+Created a separate VLAN for unused switch ports.
+
+vlan 900
+ name UNUSED-PORTS
+
+Site-A Access Switch:
+interface range fa0/8-24, gi0/1-2
+ switchport mode access
+ switchport access vlan 900
+
+Site-B Switch 7:
+interface range fa0/4-24, gi0/1-2
+ switchport mode access
+ switchport access vlan 900
+
+Site-B Switch 8:
+interface range fa0/4-24, gi0/1-2
+ switchport mode access
+ switchport access vlan 900
+
+Site-B Switch 9:
+interface range fa0/3-24, gi0/1-2
+ switchport mode access
+ switchport access vlan 900
+
+==================================================
+2. SITE-B - VTP CONFIGURATION
+==================================================
+
+VTP domain:
+
+vtp domain SITEB
+
+Switch 7:
+vtp mode server
+
+Switch 8:
+vtp mode client
+
+VTP was used to distribute VLAN information between switches in Site-B.
+
+==================================================
+3. NATIVE VLAN CONFIGURATION
+==================================================
+
+Native VLAN 999 was used on the site switches, except Site-C.
+
+Site-C used VLAN 20 as its native VLAN because of the hub connection.
+
+The purpose was to avoid using the default native VLAN unnecessarily and to maintain the required Site-C hub connectivity.
+
+==================================================
+4. DHCP SNOOPING
+==================================================
+
+DHCP Snooping was enabled to protect the network against rogue DHCP servers.
+
+ip dhcp snooping
+ip dhcp snooping vlan 1
+
+Trusted uplink configuration used:
+
+interface fa0/1
+ ip dhcp snooping trust
+
+During troubleshooting on SW10, Fa0/2 was also configured as trusted to resolve the DHCP issue.
+
+interface fa0/2
+ ip dhcp snooping trust
+
+==================================================
+5. SITE-C - ACCESS CONTROL LIST
+==================================================
+
+ACL 101 was used to block the three source networks from accessing the HQ web server (172.16.0.24).
+
+access-list 101 deny ip 192.168.1.0 0.0.0.255 host 172.16.0.24
+access-list 101 deny ip 192.168.2.0 0.0.0.255 host 172.16.0.24
+access-list 101 deny ip 192.168.3.0 0.0.0.255 host 172.16.0.24
+access-list 101 permit ip any any
+
+==================================================
+6. SITE-B - ACCESS CONTROL LIST
+==================================================
+
+ACL 103 was used to block the 172.18.0.0/16 network from accessing the HQ web and FTP servers.
+
+access-list 103 deny ip 172.18.0.0 0.0.255.255 host 172.16.0.24
+access-list 103 deny ip 172.18.0.0 0.0.255.255 host 172.16.0.23
+access-list 103 permit ip any any
+
+==================================================
+7. ROUTING AND INTER-VLAN CONFIGURATION
+==================================================
+
+Site-A:
+Router-on-a-Stick method was configured for inter-VLAN routing.
+
+Site-C:
+Layer 3 switch SVI method was configured for inter-VLAN routing.
+
+OSPF:
+Multi-area OSPF was configured to provide dynamic routing between the sites.
+
+The exact original interface and OSPF network statements are not reproduced here because the complete device configurations were not available in the recovered notes.
+
+==================================================
+8. HQ - PAT
+==================================================
+
+PAT was configured at HQ to allow multiple internal devices to share a public IP address.
+
+Public IP specified in the assignment:
+
+87.0.0.2
+
+==================================================
+9. VERIFICATION COMMANDS
+==================================================
+
+show vlan brief
+show interfaces trunk
+show vtp status
+show ip dhcp snooping
+show ip route
+show ip ospf neighbor
+show ip protocols
+show access-lists
+show ip nat translations
+show ip nat statistics
+show spanning-tree interface fa0/1
+show spanning-tree interface fa0/2
+
+Save configurations:
+
+copy running-config startup-config

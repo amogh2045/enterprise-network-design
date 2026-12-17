@@ -1,0 +1,126 @@
+# Enterprise Multi-Site Network Design
+
+## 1. Project Overview
+
+This project involved designing and configuring a multi-site enterprise network using Cisco Packet Tracer.
+
+The network connects a Head Office (HQ), an ISP and three branch offices named Site-A, Site-B and Site-C.
+
+The main goal was to establish communication between all sites while maintaining proper network segmentation, routing and security.
+
+## 2. Network Connections
+
+The enterprise network contains a central Head Office and three branch locations connected through the routing infrastructure.
+
+The ISP provides connectivity towards the external network.
+
+The HQ contains internal servers, including a DNS server, web server and FTP server.
+
+Each branch has its own switches, computers and network segments.
+
+The DNS server uses IP address 172.16.0.22. The web server uses 172.16.0.24 and the FTP server uses 172.16.0.23.
+
+## 3. Network Configuration and Concepts
+
+### IP Addressing and Hostnames
+
+IP addresses were assigned to computers and router interfaces. Proper hostnames were configured to identify the devices and their locations.
+
+### VLAN Configuration
+
+VLANs were created to separate different network segments.
+
+VLANs were configured at Site-A and Site-C. VLAN 70 was configured at HQ.
+
+VTP was configured at Site-B to distribute VLAN information between switches.
+
+### Layer 2 Security
+
+Port security was configured on used switch ports to control which devices could connect.
+
+Native VLAN 999 was configured on the site switches, except Site-C, which used native VLAN 20 because of its hub connection.
+
+Unused physical ports were moved from the default VLAN into VLAN 900, named UNUSED-PORTS.
+
+DHCP Snooping was enabled at Site-B to protect the network against unauthorized DHCP servers.
+
+### Inter-VLAN Routing
+
+Site-A used Router-on-a-Stick to allow communication between different VLANs through a router.
+
+Site-C used a Layer 3 switch with SVI interfaces to provide communication between VLANs.
+
+### OSPF Routing
+
+Multi-area OSPF was configured to provide dynamic routing between the different sites.
+
+Instead of manually configuring every remote network route, OSPF allowed routers to learn network routes dynamically.
+
+All sites were tested for connectivity, including access to the central DNS server.
+
+### PAT Configuration
+
+PAT was implemented at HQ.
+
+It allows multiple internal devices to share a public IP address when accessing external networks.
+
+The public IP specified for the implementation was 87.0.0.2.
+
+### Access Control Lists
+
+ACLs were configured to restrict access to selected HQ servers.
+
+Site-C was configured to block access to the web server.
+
+Site-A was configured to block access to the FTP server.
+
+Site-B was configured to block access to both the web and FTP servers.
+
+These rules were used to demonstrate traffic filtering between different network locations.
+
+## 4. Testing and Verification
+
+The network was tested using ping commands to check connectivity within VLANs and between different sites.
+
+Routing tables and OSPF neighbor information were checked to verify dynamic routing.
+
+VLANs, trunk connections, VTP status and DHCP Snooping were also verified using switch commands.
+
+ACLs were checked to confirm that restricted traffic was blocked while permitted traffic could pass.
+
+## 5. Troubleshooting Experience
+
+The project involved several rounds of configuration and troubleshooting.
+
+One issue involved DHCP address assignment on Site-B. Some PCs were not receiving IP addresses correctly.
+
+The problem was investigated by checking VLAN assignments, DHCP Snooping settings and trusted switch ports.
+
+Another important troubleshooting exercise involved OSPF and incorrect configuration placement between the Site-C router and Layer 3 core switch.
+
+These issues helped improve understanding of how routing, VLANs and security configurations work together.
+
+## 6. Learning Outcomes
+
+Through this project, I gained practical experience with:
+
+- Enterprise network design.
+- VLANs and network segmentation.
+- VTP and trunking.
+- Switch port security.
+- DHCP Snooping.
+- Router-on-a-Stick.
+- Layer 3 switching and SVI routing.
+- Multi-area OSPF.
+- PAT and ACLs.
+- Network testing and troubleshooting.
+
+This project helped me understand how different networking technologies work together to build and secure a multi-site enterprise network.
+
+## 7. Project Files
+
+- enterprise-topology.pkt - Cisco Packet Tracer project file.
+- configuration.txt - Configuration notes and commands used in the project.
+- project-summary.txt - Project explanation and implementation summary.
+
+This is an educational network simulation project created using Cisco Packet Tracer.
